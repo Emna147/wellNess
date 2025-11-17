@@ -1,9 +1,16 @@
 import 'dart:io';
-import 'package:best_flutter_ui_templates/app_theme.dart';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'navigation_home_screen.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:provider/provider.dart';
+
+import 'fitness_app/fitness_app_theme.dart';
+import 'fitness_app/providers/auth_provider.dart';
+import 'fitness_app/providers/workout_provider.dart';
+import 'fitness_app/services/water_tracking_service.dart';
+import 'fitness_app/services/food_service.dart';
+import 'fitness_app/screens/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,16 +35,23 @@ class MyApp extends StatelessWidget {
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
     );
-    return MaterialApp(
-      title: 'Flutter UI',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        textTheme: AppTheme.textTheme,
-        platform: TargetPlatform.iOS,
-        dividerTheme: DividerThemeData(color: Color(0xFFE0E0E0)),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => WorkoutProvider()),
+        ChangeNotifierProvider(create: (_) => WaterTrackingService()),
+        ChangeNotifierProvider(create: (_) => FoodService()),
+      ],
+      child: MaterialApp(
+        title: 'Wellness',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+          textTheme: FitnessAppTheme.textTheme,
+          platform: TargetPlatform.iOS,
+        ),
+        home: const SplashScreen(),
       ),
-      home: NavigationHomeScreen(),
     );
   }
 }
@@ -48,7 +62,7 @@ class HexColor extends Color {
   static int _getColorFromHex(String hexColor) {
     hexColor = hexColor.toUpperCase().replaceAll('#', '');
     if (hexColor.length == 6) {
-      hexColor = 'FF' + hexColor;
+      hexColor = 'FF$hexColor';
     }
     return int.parse(hexColor, radix: 16);
   }

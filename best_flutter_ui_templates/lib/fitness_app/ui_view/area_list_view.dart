@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../fitness_app_theme.dart';
+import '../training/workout_timer_screen.dart';
 
 class AreaListView extends StatefulWidget {
   const AreaListView(
@@ -136,7 +137,16 @@ class AreaView extends StatelessWidget {
                   hoverColor: Colors.transparent,
                   borderRadius: const BorderRadius.all(Radius.circular(8.0)),
                   splashColor: FitnessAppTheme.nearlyDarkBlue.withOpacity(0.2),
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const WorkoutTimerScreen(
+                          workoutType: 'Outdoor Running',
+                        ),
+                      ),
+                    );
+                  },
                   child: Column(
                     children: <Widget>[
                       Padding(

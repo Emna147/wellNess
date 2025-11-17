@@ -45,5 +45,12 @@ class TabIconData {
       isSelected: false,
       animationController: null,
     ),
+    TabIconData(
+      imagePath: 'assets/fitness_app/tab_1.png',
+      selectedImagePath: 'assets/fitness_app/tab_1s.png',
+      index: 4,
+      isSelected: false,
+      animationController: null,
+    ),
   ];
 }

@@ -32,10 +32,16 @@ dependencies:
     flutter_rating_bar: ^4.0.1
     intl: ^0.20.2
     animations: ^2.0.11
+    http: ^1.2.0
+    shared_preferences: ^2.3.3
+    provider: ^6.1.2
+    image_picker: ^1.0.7
+    url_launcher: ^6.2.5
 
 dev_dependencies:
     flutter_test:
         sdk: flutter
+    flutter_launcher_icons: ^0.13.1
 
     # The "flutter_lints" package below contains a set of recommended lints to
     # encourage good coding practices. The lint set provided by the package is
@@ -56,11 +62,7 @@ flutter:
 
     # To add assets to your application, add an assets section, like this:
     assets:
-        - assets/images/
-        - assets/design_course/
         - assets/fitness_app/
-        - assets/hotel/
-        - assets/introduction_animation/
 
     # An image asset can refer to one or more resolution-specific "variants", see
     # https://flutter.dev/assets-and-images/#resolution-aware.
@@ -74,15 +76,6 @@ flutter:
     # list giving the asset and other descriptors for the font. For
     # example:
     fonts:
-        - family: WorkSans
-          fonts:
-              - asset: assets/fonts/WorkSans-Regular.ttf
-              - asset: assets/fonts/WorkSans-Medium.ttf
-                weight: 500
-              - asset: assets/fonts/WorkSans-SemiBold.ttf
-                weight: 600
-              - asset: assets/fonts/WorkSans-Bold.ttf
-                weight: 700
         - family: Roboto
           fonts:
               - asset: assets/fonts/Roboto-Bold.ttf
@@ -92,3 +85,10 @@ flutter:
     #
     # For details regarding fonts from package dependencies,
     # see https://flutter.dev/custom-fonts/#from-packages
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/fitness_app/LogoV3.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/fitness_app/LogoV3.png"

@@ -1,7 +1,10 @@
-import 'package:best_flutter_ui_templates/fitness_app/ui_view/wave_view.dart';
 import 'package:best_flutter_ui_templates/fitness_app/fitness_app_theme.dart';
+import 'package:best_flutter_ui_templates/fitness_app/ui_view/wave_view.dart';
+import 'package:best_flutter_ui_templates/fitness_app/services/water_tracking_service.dart';
+import 'package:best_flutter_ui_templates/fitness_app/screens/water_intake_screen.dart';
 import 'package:best_flutter_ui_templates/main.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class WaterView extends StatefulWidget {
   const WaterView(
@@ -23,18 +26,29 @@ class _WaterViewState extends State<WaterView> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: widget.mainScreenAnimationController!,
-      builder: (BuildContext context, Widget? child) {
-        return FadeTransition(
-          opacity: widget.mainScreenAnimation!,
-          child: Transform(
-            transform: Matrix4.translationValues(
-                0.0, 30 * (1.0 - widget.mainScreenAnimation!.value), 0.0),
-            child: Padding(
-              padding: const EdgeInsets.only(
-                  left: 24, right: 24, top: 16, bottom: 18),
-              child: Container(
+    return Consumer<WaterTrackingService>(
+      builder: (context, waterService, child) {
+        return AnimatedBuilder(
+          animation: widget.mainScreenAnimationController!,
+          builder: (BuildContext context, Widget? child) {
+            return FadeTransition(
+              opacity: widget.mainScreenAnimation!,
+              child: Transform(
+                transform: Matrix4.translationValues(
+                    0.0, 30 * (1.0 - widget.mainScreenAnimation!.value), 0.0),
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: 24, right: 24, top: 16, bottom: 18),
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const WaterIntakeScreen(),
+                        ),
+                      );
+                    },
+                    child: Container(
                 decoration: BoxDecoration(
                   color: FitnessAppTheme.white,
                   borderRadius: const BorderRadius.only(
@@ -69,7 +83,7 @@ class _WaterViewState extends State<WaterView> with TickerProviderStateMixin {
                                       padding: const EdgeInsets.only(
                                           left: 4, bottom: 3),
                                       child: Text(
-                                        '2100',
+                                        '${waterService.totalMl}',
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
                                           fontFamily: FitnessAppTheme.fontName,
@@ -100,7 +114,7 @@ class _WaterViewState extends State<WaterView> with TickerProviderStateMixin {
                                   padding: const EdgeInsets.only(
                                       left: 4, top: 2, bottom: 14),
                                   child: Text(
-                                    'of daily goal 3.5L',
+                                    'of daily goal ${(waterService.goalMl / 1000).toStringAsFixed(1)}L',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontFamily: FitnessAppTheme.fontName,
@@ -188,7 +202,7 @@ class _WaterViewState extends State<WaterView> with TickerProviderStateMixin {
                                               fontWeight: FontWeight.w500,
                                               fontSize: 12,
                                               letterSpacing: 0.0,
-                                              color: HexColor('#F65283'),
+                                              color: HexColor('#364C84'),
                                             ),
                                           ),
                                         ),
@@ -207,48 +221,58 @@ class _WaterViewState extends State<WaterView> with TickerProviderStateMixin {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: <Widget>[
-                            Container(
-                              decoration: BoxDecoration(
-                                color: FitnessAppTheme.nearlyWhite,
-                                shape: BoxShape.circle,
-                                boxShadow: <BoxShadow>[
-                                  BoxShadow(
-                                      color: FitnessAppTheme.nearlyDarkBlue
-                                          .withOpacity(0.4),
-                                      offset: const Offset(4.0, 4.0),
-                                      blurRadius: 8.0),
-                                ],
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(6.0),
-                                child: Icon(
-                                  Icons.add,
-                                  color: FitnessAppTheme.nearlyDarkBlue,
-                                  size: 24,
+                            InkWell(
+                              onTap: () {
+                                waterService.addWater(250, 'glass'); // Add 250ml
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: FitnessAppTheme.nearlyWhite,
+                                  shape: BoxShape.circle,
+                                  boxShadow: <BoxShadow>[
+                                    BoxShadow(
+                                        color: FitnessAppTheme.nearlyDarkBlue
+                                            .withOpacity(0.4),
+                                        offset: const Offset(4.0, 4.0),
+                                        blurRadius: 8.0),
+                                  ],
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(6.0),
+                                  child: Icon(
+                                    Icons.add,
+                                    color: FitnessAppTheme.nearlyDarkBlue,
+                                    size: 24,
+                                  ),
                                 ),
                               ),
                             ),
                             const SizedBox(
                               height: 28,
                             ),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: FitnessAppTheme.nearlyWhite,
-                                shape: BoxShape.circle,
-                                boxShadow: <BoxShadow>[
-                                  BoxShadow(
-                                      color: FitnessAppTheme.nearlyDarkBlue
-                                          .withOpacity(0.4),
-                                      offset: const Offset(4.0, 4.0),
-                                      blurRadius: 8.0),
-                                ],
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(6.0),
-                                child: Icon(
-                                  Icons.remove,
-                                  color: FitnessAppTheme.nearlyDarkBlue,
-                                  size: 24,
+                            InkWell(
+                              onTap: () {
+                                waterService.removeWater(250); // Remove 250ml
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: FitnessAppTheme.nearlyWhite,
+                                  shape: BoxShape.circle,
+                                  boxShadow: <BoxShadow>[
+                                    BoxShadow(
+                                        color: FitnessAppTheme.nearlyDarkBlue
+                                            .withOpacity(0.4),
+                                        offset: const Offset(4.0, 4.0),
+                                        blurRadius: 8.0),
+                                  ],
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(6.0),
+                                  child: Icon(
+                                    Icons.remove,
+                                    color: FitnessAppTheme.nearlyDarkBlue,
+                                    size: 24,
+                                  ),
                                 ),
                               ),
                             ),
@@ -262,7 +286,7 @@ class _WaterViewState extends State<WaterView> with TickerProviderStateMixin {
                           width: 60,
                           height: 160,
                           decoration: BoxDecoration(
-                            color: HexColor('#E8EDFE'),
+                            color: HexColor('#95B1EE'),
                             borderRadius: const BorderRadius.only(
                                 topLeft: Radius.circular(80.0),
                                 bottomLeft: Radius.circular(80.0),
@@ -276,16 +300,19 @@ class _WaterViewState extends State<WaterView> with TickerProviderStateMixin {
                             ],
                           ),
                           child: WaveView(
-                            percentageValue: 60.0,
+                            percentageValue: (waterService.percentage * 100).clamp(0.0, 100.0),
                           ),
                         ),
                       )
                     ],
                   ),
                 ),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
+            );
+          },
         );
       },
     );
